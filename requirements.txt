@@ -1,0 +1,15 @@
+fastapi>=0.115
+uvicorn[standard]>=0.32
+pydantic>=2.9
+anthropic>=0.40
+
+# للتطوير والاختبار (اختياري بالإنتاج)
+pytest>=8.3
+pytest-asyncio>=0.24
+httpx>=0.27
+
+# ERP bounded context
+SQLAlchemy>=2.0
+python-jose[cryptography]>=3.3
+passlib[bcrypt]>=1.7
+openai>=1.60

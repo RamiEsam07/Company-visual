@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZEROONE — المقر الافتراضي</title>
+  <link rel="icon" type="image/svg+xml" href="/dashboard/favicon.svg" />
+  <link rel="stylesheet" href="/dashboard/3d.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="/"><span class="mark">Z1</span><span><b>ZEROONE</b><small>المقر الافتراضي</small></span></a>
+      <div class="toolbar"><span id="connection" class="status disconnected" role="status" aria-live="polite"><i></i><span>غير متصل — بانتظار البيانات</span></span><button id="overview" type="button">نظرة عامة</button><button id="focusActive" type="button">تركيز على نشاط</button><a href="/">غرفة القيادة</a></div>
+    </header>
+    <main class="viewport"><canvas id="scene" aria-label="مشهد ثلاثي الأبعاد لمقر ZEROONE"></canvas><div id="loading" class="loading">جارٍ تحميل المقر الافتراضي<span></span></div>
+      <section class="hud top-left"><div class="eyebrow">الطابق الأول / العمليات</div><h1>مقر ZEROONE</h1><p>نافذة بصرية على الحالة التشغيلية الواردة من الخادم</p><p class="scene-note">Rig مجاني مشترك · حركة برمجية تتبع أحداث المهام</p></section>
+      <section class="hud bottom-left"><div class="key"><span>WASD</span> للتحرك</div><div class="key"><span>سحب</span> لتدوير المشهد</div><div class="key"><span>نقر</span> لعرض ملف الموظف</div></section>
+      <form id="taskForm" class="hud task-hud" autocomplete="off"><div class="eyebrow">أرسل مهمة للمكتب</div><input id="taskTitle" maxlength="160" placeholder="العنوان، مثال: تصميم موقع جديد" required><textarea id="taskBrief" maxlength="12000" placeholder="وصف مختصر للمطلوب" required></textarea><button id="taskSubmit" type="submit">إرسال وتحريك الفريق</button></form>
+      <aside id="inspector" class="inspector hidden" aria-live="polite"></aside>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+  <script type="importmap">{"imports":{"three":"/dashboard/vendor/three/build/three.module.js","three/addons/":"/dashboard/vendor/three/examples/jsm/"}}</script>
+  <script type="module" src="/dashboard/3d.js"></script>
+</body>
+</html>

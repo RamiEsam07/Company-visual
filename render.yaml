@@ -1,0 +1,13 @@
+# نشر على Render: اربط المستودع ثم New → Blueprint
+services:
+  - type: web
+    name: zeroone
+    runtime: docker
+    healthCheckPath: /health
+    envVars:
+      - key: ZEROONE_API_KEY
+        generateValue: true
+      - key: ZEROONE_STEP_DELAY
+        value: "8"
+      - key: ZEROONE_PERSIST
+        value: "0"   # القرص الدائم مدفوع في Render؛ أزل هذا السطر بعد إضافة قرص على /data

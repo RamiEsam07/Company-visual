@@ -1,0 +1,46 @@
+# تشغيل: انسخ .env.example إلى .env وعدّله، ثم:  docker compose up -d --build
+services:
+  app:
+    build: .
+    env_file: .env
+    environment:
+      ZEROONE_DATA_DIR: /data
+      DATABASE_URL: postgresql+psycopg://zeroone:${POSTGRES_PASSWORD:-change-me}@db:5432/zeroone
+      ZEROONE_TASK_STORAGE: postgres
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - zeroone-data:/data
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: zeroone
+      POSTGRES_USER: zeroone
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zeroone -d zeroone"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  caddy:            # يوفّر HTTPS تلقائيًا للدومين في DOMAIN
+    image: caddy:2
+    depends_on: [app]
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:?ضع DOMAIN في ملف .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    restart: unless-stopped
+
+volumes:
+  zeroone-data:
+  postgres-data:
+  caddy-data:
